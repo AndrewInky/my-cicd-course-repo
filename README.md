@@ -1,16 +1,11 @@
-# my-cicd-course-repo
-Repository for CI/CD course labs
+# Purpose of Repo
+This repository contains how a CI/CD pipeline is supposed to function. It contains a simple calculator program which is tested by pytests via the tests folder, scans a program for security vulnerabilities using tools like bandit and creates a build report artifact that generates a record of the build. It also includes this README and a CHANGELOG for releases. Workflows will be explained in the next section.
 
-# My CI/CD Course Repository
+# Role of each workflow
+There are three main workflows the repository has which are run whenever code is pushed into main or for a release. The first is the python-tests, this code is pulled onto a virtual machine which then runs pytest it installs. Pytest allows you to test python code by making a test script in python. If it succeeds it makes a build report which contains the project files and the time it was ran as well as an download for the report. The second workflow is the security-scan this code like python-tests does a security check on a file, for weak_code, it tries to identify any security vulnerabilities that may be present. If it detects an issue it will mark it in the logs with how crucial the issue is and its confidence as well as a related CVE link to the issue. Lastly is the release workflow, this combines the two workflows jobs into one and only runs whenever the repo makes a release.
 
-This repository will be used for CI/CD labs.
-## Week 1
-This week introduces GitHub, commits, branches, pull requests, and GitHub Actions.
+# How does the workflow connect
+Testing ensures that the code is still functional if a change was made within the repo regardless if it affected the source or not. Security scanning ensures the code does not have already identified issues though it does 100% guarantee the program is totally secure. Artifacts can generate that the build has succeeded, usually after passing tests and/or security checks and creates a traceable report that can confirm that fact. Releases confirms all of the above workflows are functional so that a proper build can be released.
 
-## Branch Practice
-
-This change was made on a separate branch using GitHub Desktop.
-
-## Week 2
-
-This week introduces a simple GitHub Actions workflow.
+# How to verify the pipeline
+In GitHub, go to the Actions tab. You can see all of the commit messages and workflows associated with them which have ran, clicking on them you can see more information as well as its logs. If a workflow has a checkmark, it indicates that it ran successfully without any issues. If not, you can check which part it had failed on indicated by an x mark. You can also download the artifact if the workflow contains one. To verify that a workflow will run, make sure the yml file is configured so that it runs whenever code is pushed to main or for a release, all workflows run for main except for the release.yml.
